@@ -1,7 +1,7 @@
 import { getNickname, getPlayer, getRandomNumber, waitFor } from "zois-core";
 import { modStorage, syncStorage } from "./storage";
 import { messagesManager } from "zois-core/messaging";
-import { isBody, isCloth } from "zois-core/wardrobe";
+import { isCloth, serverAppearanceBundleToAppearance } from "zois-core/wardrobe";
 import { findModByName, getLoadedMods, hookFunction, HookPriority } from "zois-core/patching";
 import { isLSCGSpellBeneficial, shouldSpellBounceBack } from "./darkMagic";
 
@@ -115,13 +115,15 @@ async function skyShieldAction(target: Character) {
             modStorage.chaosAura.triggersCount ??= 0;
             modStorage.chaosAura.triggersCount++;
             syncStorage();
-            ServerSend("ChatRoomCharacterUpdate", {
-                ID: Player.OnlineID,
-                ActivePose: newActivePose,
-                Appearance: newAppearance
-            });
+            for (const pose of newActivePose) {
+                PoseSetActive(Player, pose);
+            }
+            InventoryReplaceAppearance(Player, serverAppearanceBundleToAppearance("Female3DCG", newAppearance));
+
+            CharacterRefresh(Player);
+            ChatRoomCharacterUpdate(Player);
             //FBC GLITCH FIX
-            setTimeout(() => ServerSend("ChatRoomCharacterPoseUpdate", { Pose: newActivePose }), 500);
+            setTimeout(() => ChatRoomCharacterUpdate(Player), 500);
             messagesManager.sendAction(
                 `${getNickname(target)} tried to touch ${getNickname(
                     Player
@@ -153,13 +155,16 @@ async function skyShieldAction(target: Character) {
                     messagesManager.sendAction(
                         `Retribution: Used restraints are returned to ${getNickname(target)}`
                     );
-                    ServerSend("ChatRoomCharacterUpdate", {
-                        ID: target.AccountName.replace("Online-", ""),
-                        ActivePose: target.ActivePose,
-                        Appearance: ServerAppearanceBundle(target.Appearance).concat(
-                            retributionItems
-                        )
-                    });
+                    for (const pose of newActivePose) {
+                        PoseSetActive(target, pose);
+                    }
+                    for (const item of retributionItems) {
+                        const asset = AssetGet(target.AssetFamily, item.Group, item.Name);
+                        if (!asset || !InventoryAllow(target, asset)) continue;
+                        InventoryWear(target, item.Name, item.Group, item.Color, item.Difficulty, Player.MemberNumber, item.Craft);
+                    }
+                    CharacterRefresh(target);
+                    ChatRoomCharacterUpdate(target);
                 }
             }
         }
@@ -197,6 +202,19 @@ export function loadChaosAura(): void {
         if (target.IsPlayer()) onPlayerAppearanceChange(Player);
     });
 
+    hookFunction("ServerSend", HookPriority.OBSERVE, (args, next) => {
+        next(args);
+
+        const [message, data] = args as [
+            string,
+            { Pose?: AssetPoseName[] }?
+        ];
+
+        if (message !== "ChatRoomCharacterPoseUpdate") return;
+
+        onPlayerAppearanceChange(Player);
+    });
+
     hookFunction("ChatRoomSyncItem", HookPriority.OBSERVE, (args, next) => {
         next(args);
         const [data] = args;
@@ -207,7 +225,7 @@ export function loadChaosAura(): void {
         if (target2.IsPlayer()) onPlayerAppearanceChange(target1);
     });
 
-    hookFunction("ChatRoomSyncSingle", HookPriority.OBSERVE, (args, next) => {
+    hookFunction("ChatRoomSyncCharacter", HookPriority.OBSERVE, (args, next) => {
         next(args);
         const [data] = args;
         const target1 = getPlayer(data?.SourceMemberNumber);
@@ -246,6 +264,7 @@ export function loadChaosAura(): void {
         messagesManager.sendAction(`${CharacterNickname(Player)} [∞] successfully saves against ${CharacterNickname(sender)}'s [${expression}] ${spell.Name}.`);
         if (shouldSpellBounceBack(spell, sender, Player)) {
             messagesManager.sendAction(`"${spell.Name}" spell bounces off of ${CharacterNickname(Player)} and hits ${CharacterNickname(sender)}.`);
+            // @ts-expect-error
             ServerSend("ChatRoomChat", {
                 Type: "Hidden",
                 Content: "LSCGMsg",
