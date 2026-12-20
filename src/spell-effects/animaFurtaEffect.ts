@@ -117,9 +117,14 @@ export class AnimaFurtaEffect extends BaseEffect {
                     messagesManager.sendChat(data.message);
                 }
                 if (data.name === "mapMove") {
-                    //@ts-expect-error
-                    if (!Player.MapData) Player.MapData = {};
-                    Player.MapData!.Pos = {
+                    if (!Player.MapData) Player.MapData = {
+                        Pos: {
+                            X: data.pos.x,
+                            Y: data.pos.y
+                        },
+                        PrivateState: {}
+                    };
+                    Player.MapData.Pos = {
                         X: data.pos.x,
                         Y: data.pos.y
                     };

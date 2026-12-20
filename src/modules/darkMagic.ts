@@ -747,12 +747,19 @@ export async function loadDarkMagic(): Promise<void> {
     //@ts-expect-error
     window.bccDrawGridCharacter = () => (window.getControllableC() ?? Player);
     patchFunction("ChatRoomMapViewDrawGrid", {
-        "let ScreenX = (X - Player.MapData.Pos.X) * TileWidth + ChatRoomMapViewPerceptionRange * TileWidth;": "let ScreenX = (X - bccDrawGridCharacter().MapData.Pos.X) * TileWidth + ChatRoomMapViewPerceptionRange * TileWidth;",
-        "let ScreenY = (Y - Player.MapData.Pos.Y) * TileHeight + ChatRoomMapViewPerceptionRange * TileWidth;": "let ScreenY = (Y - bccDrawGridCharacter().MapData.Pos.Y) * TileHeight + ChatRoomMapViewPerceptionRange * TileWidth;",
-        "let MaxRange = Math.max(Math.abs(X - Player.MapData.Pos.X), Math.abs(Y - Player.MapData.Pos.Y));": "let MaxRange = Math.max(Math.abs(X - bccDrawGridCharacter().MapData.Pos.X), Math.abs(Y - bccDrawGridCharacter().MapData.Pos.Y));"
+        "const { X: PlayerX = 0, Y: PlayerY = 0 } = Player.MapData?.Pos ?? {};": "const { X: PlayerX = 0, Y: PlayerY = 0 } = bccDrawGridCharacter().MapData?.Pos ?? Player.MapData?.Pos ?? {};"
     });
 
-    patchFunction("ChatRoomMapViewCalculatePerceptionMasks", {
-        "if (ChatRoomMapViewHasSuperPowers()) {": "if (ChatRoomMapViewHasSuperPowers() || !bccDrawGridCharacter().IsPlayer()) {"
+    hookFunction("MapManager.Map.updatePlayerPerception", HookPriority.OVERRIDE_BEHAVIOR, (args, next) => {
+        //@ts-expect-error
+        const character = window.bccDrawGridCharacter();
+
+        if (Player.MapData && !character.IsPlayer()) {
+            MapManager.Map.sightMask.fill(true);
+            MapManager.Map.hearingMask.fill(true);
+            return;
+        }
+
+        return next(args);
     });
 }
