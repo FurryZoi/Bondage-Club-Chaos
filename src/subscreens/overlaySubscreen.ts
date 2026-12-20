@@ -48,14 +48,6 @@ export class OverlaySubscreen extends BaseSubscreen {
                 modStorage.overlay ??= {};
                 modStorage.overlay.versionText = parseInt(name, 10) as 0 | 1 | 2;
             },
-            modules: {
-                base: [
-                    new ClickModule((target) => {
-                        if (target.style.zIndex === "100") target.style.zIndex = "10";
-                        else target.style.zIndex = "100";
-                    })
-                ]
-            }
         });
 
         this.createText({
@@ -84,10 +76,5 @@ export class OverlaySubscreen extends BaseSubscreen {
                 ]
             }
         });
-    }
-
-    public override exit(): void {
-        super.exit();
-        this.setSubscreen(new MainSubscreen());
     }
 }

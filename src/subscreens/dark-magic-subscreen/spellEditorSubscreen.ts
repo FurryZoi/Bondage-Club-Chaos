@@ -9,6 +9,7 @@ import { MySpellsSubscreen } from "./mySpellsSubscreen";
 import starIcon from "@/assets/common/star.svg";
 import { dialogsManager } from "zois-core/dialogs";
 import { StyleModule, DynamicClassModule, ClickModule } from "zois-core/shard-modules";
+import { logger } from "zois-core/logging";
 
 
 export class SpellEditorSubscreen extends BaseSubscreen {
@@ -22,6 +23,7 @@ export class SpellEditorSubscreen extends BaseSubscreen {
     private selectedEffectId: Effect | null = null;
     private selectedSpellIconElement: SVGElement | null = null;
     private _oldName: string;
+    protected exitConfirmationMessage: string | null = "Are you sure you want to leave this subscreen? The changes will not be saved.";
 
     get icon(): SVGElement {
         return createElement(Wand);
@@ -141,8 +143,9 @@ export class SpellEditorSubscreen extends BaseSubscreen {
             const atom = atoms[atomId];
             if (!atom || !this.effectAtomsContainerElement) return;
             this.createSvg({
-                dataurl: atom.iconDataUrl,
-                size: 50,
+                svg: atom.iconDataUrl,
+                width: 50,
+                height: 50,
                 parent: this.effectAtomsContainerElement
             });
         });
@@ -241,8 +244,9 @@ export class SpellEditorSubscreen extends BaseSubscreen {
                         getSpellIcons().forEach((icon) => {
                             this.createSvg({
                                 parent: iconsContainer,
-                                dataurl: icon.dataurl,
-                                size: 150,
+                                svg: icon.dataurl,
+                                width: 150,
+                                height: 150,
                                 modules: {
                                     base: [
                                         new StyleModule({
@@ -307,7 +311,8 @@ export class SpellEditorSubscreen extends BaseSubscreen {
                                 } else {
                                     modStorage.darkMagic.spells.push(this.spellSettings!);
                                 }
-                                this.exit(false);
+                                this.exitConfirmationMessage = null;
+                                this.exit();
                             }
                         });
                     }
@@ -366,7 +371,7 @@ export class SpellEditorSubscreen extends BaseSubscreen {
 
                         this.selectEffect(Effect.ANIMA_FURTA);
                     },
-                    exit: () => {
+                    unload: () => {
                         this.effectNameElement = null;
                         this.effectTraitsContainerElement = null;
                         this.effectDescriptionElement = null;
@@ -379,17 +384,5 @@ export class SpellEditorSubscreen extends BaseSubscreen {
             ],
             currentTabName: this.currentTab!
         });
-    }
-
-    public override async exit(showConfjrmDialog = true): Promise<void> {
-        if (showConfjrmDialog) {
-            const confirm = await dialogsManager.confirm({
-                message: "Are you sure you want to leave this subscreen? The changes will not be saved."
-            });
-            if (!confirm) return;
-        }
-        const s = this.previousSubscreen instanceof MySpellsSubscreen ? new MySpellsSubscreen() : new DarkMagicSubscreen();
-        super.exit();
-        this.setSubscreen(s);
     }
 }

@@ -5,7 +5,7 @@ import type { SyncStorageMessageData } from "@/types/messages";
 import { removeQuickMenu } from "./quickAccessMenu";
 import { isVersionNewer, waitFor } from "zois-core";
 import { toastsManager } from "zois-core/toasts";
-import { hookFunction, HookPriority } from "zois-core/mod-sdk";
+import { hookFunction, HookPriority } from "zois-core/patching";
 
 export let modStorage: ModStorage = { version };
 

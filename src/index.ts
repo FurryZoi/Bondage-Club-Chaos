@@ -40,14 +40,6 @@ bootstrap({
     key: "BCC",
     version,
     fontFamily: "Yusei Magic",
-    singleToastsTheme: {
-        backgroundColor: "#191919",
-        titleColor: "#e600d2",
-        messageColor: "#a9a9a9",
-        iconFillColor: "#e600d2",
-        iconStrokeColor: "#191919",
-        progressBarColor: "rgba(255, 9, 205, 0.12)"
-    },
     subscreens: {
         MainSubscreen,
         OverlaySubscreen,
@@ -64,9 +56,6 @@ bootstrap({
         SpellEditorSubscreen,
         TomeOfKnowledgeSubscreen
     },
-    changelog: {
-        data: changelog as NonNullable<ModData["changelog"]>["data"]
-    },
     onReady: () => {
         injectStyles(`${styles}@font-face { font-family: Kitnyx2; src: url(${kitnyx2Font}); }`);
         loadStorage();
@@ -82,7 +71,7 @@ bootstrap({
         toastsManager.success({
             title: "BCC loaded",
             message: `v${version}`,
-            duration: 4500
+            duration: 4000
         });
     }
 });

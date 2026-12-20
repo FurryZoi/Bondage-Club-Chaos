@@ -1,4 +1,4 @@
-import { hookFunction } from "zois-core/mod-sdk";
+import { hookFunction } from "zois-core/patching";
 import { Atom, type CastedSpell, CastSpellRejectionReason, getSpellEffects, MinimumRole } from "../modules/darkMagic";
 import { modStorage, syncStorage } from "../modules/storage";
 

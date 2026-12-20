@@ -113,6 +113,7 @@ export class ChaosAuraSubscreen extends BaseSubscreen {
             width: 800,
             height: 550,
             numbersOnly: true,
+            playerPicker: true,
             onChange: (value) => {
                 modStorage.chaosAura ??= {};
                 modStorage.chaosAura.whiteList = value as number[];
@@ -131,10 +132,5 @@ export class ChaosAuraSubscreen extends BaseSubscreen {
                 ]
             }
         })
-    }
-
-    public override exit(): void {
-        super.exit();
-        this.setSubscreen(new MainSubscreen());
     }
 }

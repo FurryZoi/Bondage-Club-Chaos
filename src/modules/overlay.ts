@@ -1,4 +1,4 @@
-import { callOriginal, hookFunction, HookPriority } from "zois-core/mod-sdk";
+import { callOriginal, hookFunction, HookPriority } from "zois-core/patching";
 import { type ModStorage, modStorage } from "./storage";
 import { getSpellIcon } from "./darkMagic";
 import { createElement, Pencil, Wand } from "lucide";

@@ -110,9 +110,10 @@ export class DarkMagicSubscreen extends BaseSubscreen {
             });
             this.createSvg({
                 parent: iconContainer,
-                dataurl: atom.iconDataUrl,
+                svg: atom.iconDataUrl,
                 fill: atom.iconColor,
-                size: 70,
+                width: 70,
+                height: 70
             });
             this.createText({
                 text: atom.name,
@@ -130,10 +131,5 @@ export class DarkMagicSubscreen extends BaseSubscreen {
                 }
             });
         });
-    }
-
-    public override exit(): void {
-        super.exit();
-        this.setSubscreen(new MainSubscreen());
     }
 }

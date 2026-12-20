@@ -125,9 +125,4 @@ export class MySpellsSubscreen extends BaseSubscreen {
             }
         });
     }
-
-    public exit(): void {
-        super.exit();
-        this.setSubscreen(new DarkMagicSubscreen());
-    }
 }

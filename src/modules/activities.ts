@@ -2,7 +2,7 @@ import { ActivityManager } from "@sugarch/bc-activity-manager";
 import { HookManager } from "@sugarch/bc-mod-hook-manager";
 import { getNickname, getPlayer } from "zois-core";
 import { logger } from "zois-core/logging";
-import { modSdk } from "zois-core/mod-sdk";
+import { modSdk } from "zois-core/patching";
 
 enum Activity {
     STEAL_PANTIES = "BCC_StealPanties",

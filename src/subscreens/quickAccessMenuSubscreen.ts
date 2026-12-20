@@ -51,7 +51,7 @@ export class QuickAccessMenuSubscreen extends BaseSubscreen {
             width: 1000,
             height: 345,
             withBorder: true,
-            text: `<b>Quick Access Menu</b> or <b>QAM</b><br><br>Interactive, draggable utility overlay that lets you to perform many actions on fly instead of navigating through complex submenus or using chat commands.<br>Most of the functions and mechanics are located there.<br>The button to open the menu remembers its last position (Linked to the device and not to the account)`,
+            text: `**Quick Access Menu** or **QAM**\n\nInteractive, draggable utility overlay that lets you to perform many actions on fly instead of navigating through complex submenus or using chat commands.\nMost of the functions and mechanics are located there.\nThe button to open the menu remembers its last position (Linked to the device and not to the account)`,
             padding: 2
         });
 
@@ -86,10 +86,5 @@ export class QuickAccessMenuSubscreen extends BaseSubscreen {
                 onChange: () => toggleFeature(i.id)
             })
         });
-    }
-
-    public override exit(): void {
-        super.exit();
-        this.setSubscreen(new MainSubscreen());
     }
 }

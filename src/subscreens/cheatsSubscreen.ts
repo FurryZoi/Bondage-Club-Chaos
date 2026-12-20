@@ -186,10 +186,9 @@ export class CheatsSubscreen extends BaseSubscreen {
                 text: cheat.name,
                 parent: booleanCheatsContainer,
                 isChecked: !!modStorage.cheats?.[cheat.storageKey],
-                tooltip: {
-                    position: "right",
+                tooltip: [{
                     text: cheat.tooltip,
-                },
+                }],
                 onChange() {
                     if (!modStorage.cheats) modStorage.cheats = {};
                     modStorage.cheats[cheat.storageKey] = !modStorage.cheats[cheat.storageKey];
@@ -299,10 +298,5 @@ export class CheatsSubscreen extends BaseSubscreen {
         });
 
         appendReputationElements(container, this);
-    }
-
-    public override exit(): void {
-        super.exit();
-        this.setSubscreen(new MainSubscreen());
     }
 }

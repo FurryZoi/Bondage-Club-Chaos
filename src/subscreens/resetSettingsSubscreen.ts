@@ -67,9 +67,4 @@ export class ResetSettingsSubscreen extends BaseSubscreen {
             }
         });
     }
-
-    public override exit(): void {
-        super.exit();
-        this.setSubscreen(new MainSubscreen());
-    }
 }

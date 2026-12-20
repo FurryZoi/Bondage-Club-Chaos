@@ -5,7 +5,7 @@ import { SpellEditorSubscreen } from "./spellEditorSubscreen";
 
 export class EffectSettingsSubscreen extends BaseSubscreen {
     public override get name() {
-        return `Spell Editor > ${spellEffects[this.effectId].name}'s Settings`;
+        return `${spellEffects[this.effectId].name}'s Settings`;
     }
 
     constructor(private readonly effectId: Effect, private spellSettings: Spell) {
@@ -107,6 +107,7 @@ export class EffectSettingsSubscreen extends BaseSubscreen {
 
     public override exit(): void {
         super.exit();
+        this.setPreviousSubscreen();
         this.setSubscreen(
             new SpellEditorSubscreen(this.spellSettings, "Effects")
         );

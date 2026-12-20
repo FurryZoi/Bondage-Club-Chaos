@@ -9,7 +9,7 @@ function shuffleString(str: string) {
 }
 
 export class ShuffleTextModule extends ShardModule {
-    public override effect(_context: ShardContext, target: ShardModuleTarget): void {
+    public onMount(_context: ShardContext, target: ShardModuleTarget): void {
         const id = setInterval(() => {
             try {
                 target.textContent = shuffleString(target.textContent);

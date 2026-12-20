@@ -1,4 +1,4 @@
-import { HookPriority } from "zois-core/mod-sdk";
+import { HookPriority } from "zois-core/patching";
 import { Atom, CastSpellRejectionReason, Effect, getSpellEffect } from "../modules/darkMagic";
 import { BaseEffect, type RemoveEvent, type TriggerEvent } from "./baseEffect";
 import { messagesManager } from "zois-core/messaging";

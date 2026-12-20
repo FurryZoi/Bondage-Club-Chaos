@@ -1,4 +1,4 @@
-import { hookFunction, HookPriority } from "zois-core/mod-sdk";
+import { hookFunction, HookPriority } from "zois-core/patching";
 import { modStorage } from "./storage";
 import { getPlayer, waitFor } from "zois-core";
 import { setPosition } from "zois-core/ui";

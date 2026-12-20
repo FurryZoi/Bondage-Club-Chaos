@@ -24,38 +24,23 @@ export class LimitsSubscreen extends BaseSubscreen {
     public override load(): void {
         super.load();
 
-        const container = this.createContainer({
+        const container = this.createFlexContainer({
             scroll: "y",
             x: 160,
             y: 240,
             width: 800,
             height: 1000 - 75 - 240,
-            modules: {
-                content: [
-                    new StyleModule({
-                        display: "flex",
-                        flexDirection: "column",
-                        rowGap: "0.3em",
-                    })
-                ]
-            }
+            direction: "column",
+            rowGap: 2
         });
 
         for (const [key, value] of Object.entries(spellEffects)) {
-            const _container = this.createContainer({
+            const _container = this.createFlexContainer({
                 parent: container,
                 scroll: "none",
-                modules: {
-                    content: [
-                        new StyleModule({
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            columnGap: "0.3em",
-                            // overflow: "visible"
-                        })
-                    ]
-                }
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 2
             });
             this.createText({
                 parent: _container,
@@ -75,17 +60,6 @@ export class LimitsSubscreen extends BaseSubscreen {
                     modStorage.darkMagic.limits.effects ??= {};
                     modStorage.darkMagic.limits.effects[String.fromCharCode(parseInt(key, 10))] = parseInt(name, 10);
                 },
-                modules: {
-                    base: [
-                        new StyleModule({
-                            position: "relative"
-                        }),
-                        new ClickModule((target) => {
-                            if (target.style.zIndex === "100") target.style.zIndex = "10";
-                            else target.style.zIndex = "100";
-                        })
-                    ]
-                }
             });
         }
 
@@ -93,13 +67,9 @@ export class LimitsSubscreen extends BaseSubscreen {
             x: 1100,
             y: 240,
             width: 650,
-            text: `Here you can limit the use of certain spell effects on yourself.<br><b>Only</b> users who fit the minimum role will be able to use the spell with the effect that you limited.<br>Dangerous effects (those containing "Nox" atom) are limited <b>by default</b>`,
+            text: `Here you can limit the use of certain spell effects on yourself.\n**Only** users who fit the minimum role will be able to use the spell with the effect that you limited.\nDangerous effects (those containing "Nox" atom) are limited **by default**`,
             withBorder: true,
             padding: 2
         });
-    }
-
-    public exit(): void {
-        super.exit();
     }
 }

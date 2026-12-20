@@ -1,4 +1,4 @@
-import { HookPriority } from "zois-core/mod-sdk";
+import { HookPriority } from "zois-core/patching";
 import { Atom } from "../modules/darkMagic";
 import { BaseEffect, type TriggerEvent } from "./baseEffect";
 import { messagesManager } from "zois-core/messaging";

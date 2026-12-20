@@ -16,7 +16,7 @@ export class SpellCastingPage extends BasePage {
         });
 
         const t2 = PageMarkup.text({
-            content: "First of all, you need to enable <a href='zc://open?mod=BCC&subscreen=QuickAccessMenuSubscreen'>Quick Access Menu</a> through which magic is cast.",
+            content: "First of all, you need to enable <a href='zc://open/BCC:QuickAccessMenuSubscreen'>Quick Access Menu</a> through which magic is cast.",
         });
 
         const img = PageMarkup.image({

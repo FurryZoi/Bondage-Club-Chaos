@@ -1,5 +1,5 @@
 import { BaseSubscreen } from "zois-core/ui";
-import { Bug, CodeXml, createElement, GitPullRequest, Heart, Trash2 } from "lucide";
+import { Bug, CodeXml, createElement, GitPullRequest, Heart, Languages, Trash2 } from "lucide";
 import { MultiClickModule, StyleModule, TypeModule } from "zois-core/shard-modules";
 import { version } from "@/../package.json";
 import { TentaclesModule } from "@/shard-modules/tentaclesModule";
@@ -14,6 +14,8 @@ import { AttributionsSubscreen } from "./attributionsSubscreen";
 import { ResetSettingsSubscreen } from "./resetSettingsSubscreen";
 import { getRandomNumber, MOD_DATA } from "zois-core";
 import { toastsManager } from "zois-core/toasts";
+import { getSettings, setSettings } from "zois-core/settings";
+import { LocalizationSubscreen } from "zois-core/subscreens/localization";
 
 
 const quotes = [
@@ -33,8 +35,8 @@ export class MainSubscreen extends BaseSubscreen {
         super();
     }
 
-    public override get name(): string {
-        return "";
+    public get name(): string {
+        return "Bondage Club Chaos";
     }
 
     public override load(): void {
@@ -57,15 +59,16 @@ export class MainSubscreen extends BaseSubscreen {
                     // You have found secret, but let's keep it between us, fine?
                     new MultiClickModule({
                         callback: () => {
-                            //@ts-expect-error
-                            if (window.ZOIS_CORE.getSettings().devMode) {
+                            if (getSettings().devMode) {
                                 return toastsManager.info({
                                     message: "You are already developer",
                                     duration: 5000
                                 });
                             }
-                            //@ts-expect-error
-                            window.ZOIS_CORE.enableDevMode();
+                            setSettings((settings) => {
+                                settings.devMode = true;
+                                return settings;
+                            });
                             toastsManager.success({
                                 message: "You became developer",
                                 duration: 4000
@@ -79,6 +82,23 @@ export class MainSubscreen extends BaseSubscreen {
                 ]
             }
         });
+
+        this.createButton({
+            anchor: "bottom-right",
+            x: 90,
+            y: 210,
+            padding: 1,
+            icon: createElement(Languages),
+            tooltip: [{
+                text: "Open localization settings"
+            }],
+            isDisabled: () => true,
+            width: 90,
+            height: 90,
+            onClick: () => {
+                this.setSubscreen(new LocalizationSubscreen());
+            }
+        })
 
         this.createText({
             text: "BONDAGE CLUB CHAOS",
@@ -120,6 +140,7 @@ export class MainSubscreen extends BaseSubscreen {
                 y: 280 + (115 * i),
                 width: 575,
                 padding: 2,
+                variant: "playful",
                 modules: {
                     base: [
                         new TentaclesModule()
@@ -177,8 +198,11 @@ export class MainSubscreen extends BaseSubscreen {
         });
     }
 
-    public override exit(): void {
-        super.exit();
+    public createSubscreenStackBar(): HTMLElement | undefined {
+        return undefined;
+    }
+
+    public onExit(): void {
         this.setSubscreen(null);
         syncStorage();
         PreferenceSubscreenExtensionsClear();
