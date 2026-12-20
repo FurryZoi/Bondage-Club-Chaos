@@ -28,9 +28,7 @@ import { SpellEditorSubscreen } from "./subscreens/dark-magic-subscreen/spellEdi
 import { TomeOfKnowledgeSubscreen } from "./subscreens/dark-magic-subscreen/tomeOfKnowledgeSubscreen";
 import { logger } from "zois-core/logging";
 import { CheatsMinigamesSubscreen } from "./subscreens/cheatsMinigamesSubscreen";
-import { showChangelogModal } from "zois-core/changelogs";
 import changelog from "../changelog.json";
-import { dialogsManager } from "zois-core/dialogs";
 
 
 bootstrap({
@@ -55,6 +53,9 @@ bootstrap({
         MySpellsSubscreen,
         SpellEditorSubscreen,
         TomeOfKnowledgeSubscreen
+    },
+    changelog: {
+        data: changelog as NonNullable<ModData["changelog"]>["data"]
     },
     onReady: () => {
         injectStyles(`${styles}@font-face { font-family: Kitnyx2; src: url(${kitnyx2Font}); }`);
