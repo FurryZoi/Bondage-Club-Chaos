@@ -588,7 +588,7 @@ export function loadQuickAccessMenu(): void {
         addCommit(target1, target2);
     });
 
-    hookFunction("ChatRoomSyncSingle", HookPriority.OBSERVE, (args, next) => {
+    hookFunction("ChatRoomSyncCharacter", HookPriority.OBSERVE, (args, next) => {
         next(args);
         const [data] = args;
         const target1 = getPlayer(data?.SourceMemberNumber);

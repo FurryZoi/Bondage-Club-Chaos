@@ -48,6 +48,7 @@
   box-shadow: 0 0px 6px 0 rgb(168 168 168);
   font-family: "Yusei Magic";
   z-index: 25;
+  font-size: 18px;
 }
 
 .bccQAMButton {
@@ -66,6 +67,7 @@
   top: 10px;
   left: 10px;
   z-index: 25;
+  font-size: 18px;
 }
 
 .bccQAMButton img {
